@@ -42,9 +42,10 @@
    - 智慧簡化家目錄長路徑為 `~`，保留清晰工作目錄名稱。
 3. **Git 即時狀態 (Git Pulse)**：
    - 即時顯示當前分支 `→ (master)`。
-   - 若程式碼有未提交的變更，自動加上醒目標記 `* → (master)` 並切換為警示色段落。
-4. **個性表情與時間 (Time & Custom Icons)**：
+   - 若程式碼有未提交的變更，自動加上醒目標記 `* → (master)` 並切換為警示色段落，同時顯示領先/落後遠端提交數（`↑2 ↓1`）。
+4. **個性表情、時間與指令狀態 (Time, Icons & Status)**：
    - 支援自由切換數十種表情（愛心 `♡`、火焰 `🔥`、火箭 `🚀`、櫻花 `🌸`、閃電 `⚡`、貓貓 `🐱`、咖啡 `☕` 等）。
+   - 當上一道指令執行耗時超過門檻時自動顯示耗時，若指令執行失敗則以紅色收尾警示。
 
 ---
 
@@ -185,10 +186,19 @@ sli <指令> [選項]
   - `sli style flat`：極簡純色平鋪，無任何箭頭符號 (` `，或簡寫 `sli style none`)
   - `sli style ascii`：純文字免字型相容模式 (`>`)
 
-### 4. 隱私模式 (Privacy Mode)
+### 4. 隱私模式與區段開關 (Privacy & Toggles)
 在進行實況錄影、線上會議分享螢幕或截圖時，一鍵隱藏使用者名稱與絕對路徑：
-- `sli privacy on`：開啟隱私遮蔽
+- `sli privacy on`：開啟隱私遮蔽（同時將使用者與路徑遮蔽為 `user` / `~`）
 - `sli privacy off`：恢復正常顯示
+- `sli toggle <git|venv|time|exit|duration> [on|off]`：自由開關各個區段、指令失敗紅色警示或慢指令耗時顯示
+
+### 5. 環境健檢、Tab 自動補全與乾淨反安裝
+- **PowerShell Tab 自動補全**：輸入 `sli theme `、`sli style `、`sli toggle ` 或 `sli icon ` 後按下 `Tab` 即可自動補全選項。
+- **四大終端主題同步**：透過 `sli` 修改設定時，會將本機覆寫儲存於 `core/config.local.json` 並自動匯出 `core/active-theme.env`，讓 PowerShell、CMD (Clink)、Git Bash 與 WSL 同步套用且不弄髒 Git。
+- `sli doctor`：一鍵檢查 PowerShell 版本、UTF-8 編碼、Nerd Font 字型與各 Shell 整合狀態。
+- `sli sync`：手動立即輸出 `core/active-theme.env` 以同步跨終端主題設定。
+- `sli reset`：清除本機覆寫並還原為預設設定。
+- `sli uninstall`：乾淨移除 Profile、`.bashrc`、Clink 與 PATH 整合。
 
 ---
 

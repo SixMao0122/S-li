@@ -49,3 +49,7 @@ jobs:
               }
               Write-Host "✓ Syntax verified: $($file.Name)"
           }
+
+      - name: Run S-li Automated Test Suite
+        shell: pwsh
+        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./tests/sli.Tests.ps1

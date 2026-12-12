@@ -80,5 +80,6 @@ env/
 # 5. S-li 本機自訂設定暫存 (Local User Overrides)
 # ===============================
 core/config.local.json
+core/active-theme.env
 *.local.ps1
 *.local.sh

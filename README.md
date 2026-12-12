@@ -42,9 +42,10 @@
    - Intelligently collapses user home directories into `~`, preserving clean directory names.
 3. **Real-time Git Pulse**:
    - Instantly indicates current branch: `→ (master)`.
-   - Highlights uncommitted changes: `* → (master)` with an alert status color.
-4. **Custom Expressions & Clock**:
+   - Highlights uncommitted changes: `* → (master)` with an alert status color, plus ahead/behind commit counts (`↑2 ↓1`).
+4. **Custom Expressions, Clock & Status**:
    - Freely switch between custom symbols and emojis (heart `♡`, fire `🔥`, rocket `🚀`, sakura `🌸`, lightning `⚡`, cat `🐱`, coffee `☕`, etc.).
+   - Automatically displays execution duration for slow commands and highlights the closing separator in red if the previous command failed.
 
 ---
 
@@ -185,10 +186,19 @@ Includes 7 curated high-contrast and subtle gradient themes:
   - `sli style flat`: Minimalist flat colorblocks with no arrows (` `, or shorthand `sli style none`)
   - `sli style ascii`: Universal plain-text ASCII mode (`>`)
 
-### 4. Privacy Mode
+### 4. Privacy Mode & Segment Toggles
 Mask usernames and sensitive directory paths during screen sharing, live streaming, or presentations:
-- `sli privacy on`: Enable privacy masking
+- `sli privacy on`: Enable privacy masking (masks both username and path as `user` / `~`)
 - `sli privacy off`: Restore standard display
+- `sli toggle <git|venv|time|exit|duration> [on|off]`: Toggle individual segments, failed-command red indicator, or slow-command duration display
+
+### 5. Diagnostics, Tab Completion & Clean Uninstall
+- **PowerShell Tab Completion**: Press `Tab` after `sli theme `, `sli style `, `sli toggle `, or `sli icon ` to auto-complete options.
+- **Cross-Shell Sync**: Changes made via `sli` automatically export `core/active-theme.env` and save overrides to `core/config.local.json`, keeping PowerShell, CMD (Clink), Git Bash, and WSL in sync without dirtying Git.
+- `sli doctor`: Inspect PowerShell version, UTF-8 encoding, Nerd Fonts, Profile, and Clink status.
+- `sli sync`: Manually export `core/active-theme.env` for cross-shell theme synchronization.
+- `sli reset`: Clear local overrides and restore default settings.
+- `sli uninstall`: Cleanly remove Profile, `.bashrc`, Clink, and PATH entries.
 
 ---
 

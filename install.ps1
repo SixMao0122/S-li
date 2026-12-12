@@ -117,9 +117,21 @@ try {
     if ($env:Path -notlike "*$binPath*") {
         $env:Path = "$env:Path;$binPath"
     }
+
+    # 設定 SLI_HOME 讓 CMD (Clink) 能讀取跨 Shell 同步檔
+    [Environment]::SetEnvironmentVariable("SLI_HOME", $SliRoot, "User")
+    $env:SLI_HOME = $SliRoot
 } catch {
     Write-Warning "PATH 設定失敗: $_"
 }
+
+# 5. 產生初始跨 Shell 主題同步檔
+try {
+    $sliCli = Join-Path $SliRoot "bin\sli.ps1"
+    if (Test-Path $sliCli) {
+        & $sliCli sync | Out-Null
+    }
+} catch {}
 
 Write-Host ""
 Write-Host "=========================================" -ForegroundColor Green

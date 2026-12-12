@@ -37,6 +37,19 @@
       "type": "boolean",
       "description": "Whether to display the time segment."
     },
+    "showExitStatus": {
+      "type": "boolean",
+      "description": "Whether to highlight the closing separator in red when the previous command fails."
+    },
+    "showDuration": {
+      "type": "boolean",
+      "description": "Whether to display execution duration when the previous command exceeds the threshold."
+    },
+    "durationThresholdMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum command duration in milliseconds before displaying execution time."
+    },
     "timeIcon": {
       "type": "string",
       "description": "Icon or emoji displayed in the time segment."
