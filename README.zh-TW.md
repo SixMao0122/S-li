@@ -24,6 +24,9 @@
 #### <a id="多主題展示-themes-gallery"></a>精選主題與多樣分隔風格預覽 (Themes & Separator Styles Showcase)
 ![S-li Themes Showcase](docs/images/themes-showcase.svg)
 
+#### 終端背景換圖與透明度即時動畫 (`sli img`)
+![S-li Background Image Demo](docs/images/sli-img-demo.svg)
+
 </div>
 
 ---

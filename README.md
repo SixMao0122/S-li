@@ -24,6 +24,9 @@
 #### <a id="multi-theme-gallery"></a>Multi-Themes & Separator Styles Showcase
 ![S-li Themes Showcase](docs/images/themes-showcase.svg)
 
+#### Background Image & Opacity CLI Demo (`sli img`)
+![S-li Background Image Demo](docs/images/sli-img-demo.svg)
+
 </div>
 
 ---
