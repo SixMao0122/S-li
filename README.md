@@ -193,9 +193,10 @@ Mask usernames and sensitive directory paths during screen sharing, live streami
 - `sli toggle <git|venv|time|exit|duration> [on|off]`: Toggle individual segments, failed-command red indicator, or slow-command duration display
 
 ### 5. Diagnostics, Tab Completion & Clean Uninstall
-- **PowerShell Tab Completion**: Press `Tab` after `sli theme `, `sli style `, `sli toggle `, or `sli icon ` to auto-complete options.
+- **PowerShell Tab Completion**: Press `Tab` after `sli theme `, `sli style `, `sli toggle `, `sli img `, or `sli icon ` to auto-complete options.
 - **Cross-Shell Sync**: Changes made via `sli` automatically export `core/active-theme.env` and save overrides to `core/config.local.json`, keeping PowerShell, CMD (Clink), Git Bash, and WSL in sync without dirtying Git.
-- `sli doctor`: Inspect PowerShell version, UTF-8 encoding, Nerd Fonts, Profile, and Clink status.
+- `sli img <path> [opacity%] [fit]`: Set a custom Windows Terminal background image with optional opacity (defaults to safe `20%`) and stretch mode (`fill` default, `uniform`, `uniformToFill`, `none`). Also supports `sli img 15%`, `sli img fit <mode>`, `sli img off`, and `sli img reset`.
+- `sli doctor`: Inspect PowerShell version, UTF-8 encoding, Nerd Fonts, Profile, Windows Terminal, and Clink status.
 - `sli sync`: Manually export `core/active-theme.env` for cross-shell theme synchronization.
 - `sli reset`: Clear local overrides and restore default settings.
 - `sli uninstall`: Cleanly remove Profile, `.bashrc`, Clink, and PATH entries.

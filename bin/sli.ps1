@@ -14,7 +14,10 @@ param(
     [string]$SubCommand = "",
 
     [Parameter(Position = 2)]
-    [string]$Value = ""
+    [string]$Value = "",
+
+    [Parameter(Position = 3)]
+    [string]$Extra = ""
 )
 
 $SliRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
@@ -28,6 +31,9 @@ $script:UserEditableKeys = @(
     'showVenv', 'showGit', 'showTime', 'showExitStatus', 'showDuration', 'durationThresholdMs',
     'timeIcon', 'pythonIcon', 'gitIcon'
 )
+
+$imgModule = Join-Path $SliRoot "core\powershell\sli-img.ps1"
+if (Test-Path $imgModule) { . $imgModule }
 
 function Convert-HexToRgbStr {
     param([string]$Hex)
@@ -188,6 +194,7 @@ function Show-Help {
     Write-Host "  sli icon py <symbol>       - 自訂 Python 虛擬環境符號 (例如: 🐍, ⚡, λ, [py])"
     Write-Host "  sli icon git <symbol>      - 自訂 Git 分支圖示 (例如: →, , ⌥)"
     Write-Host "  sli toggle [item] [on|off] - 開關區段顯示 (git, venv, time, exit, duration)"
+    Write-Host "  sli img <path> [op%] [fit] - 更換終端背景圖 (op%: 預設 20%; fit: fill|uniform|uniformToFill|none，預設 fill)"
     Write-Host "  sli user <name>            - 設定第一段自訂使用者識別名稱 (例如 SxiMao)"
     Write-Host "  sli privacy <on|off>       - 開啟或關閉隱私遮蔽模式"
     Write-Host "  sli font install           - 一鍵自動下載並安裝 JetBrainsMono Nerd Font"
@@ -404,6 +411,14 @@ switch ($Command.ToLower()) {
         }
     }
 
+    "img" {
+        if (Get-Command Invoke-SliImgCommand -ErrorAction SilentlyContinue) {
+            Invoke-SliImgCommand -Arg1 $SubCommand -Arg2 $Value -Arg3 $Extra
+        } else {
+            Write-Error "找不到終端換圖模組: $imgModule"
+        }
+    }
+
     "user" {
         if (-not [string]::IsNullOrWhiteSpace($SubCommand)) {
             $cfg.customUserName = $SubCommand
@@ -498,6 +513,15 @@ switch ($Command.ToLower()) {
             Write-Host "[OK]   已偵測到 Nerd Font 字型" -ForegroundColor Green
         } else {
             Write-Host "[WARN] 未偵測到 Nerd Font，建議執行 'sli font install' 或使用 'sli style ascii'" -ForegroundColor Yellow
+        }
+
+        if (Get-Command Get-WindowsTerminalSettingsPath -ErrorAction SilentlyContinue) {
+            $wtPath = Get-WindowsTerminalSettingsPath
+            if ($wtPath) {
+                Write-Host "[OK]   Windows Terminal 設定檔: $wtPath" -ForegroundColor Green
+            } else {
+                Write-Host "[INFO] 未偵測到 Windows Terminal settings.json" -ForegroundColor Gray
+            }
         }
         Write-Host ""
     }

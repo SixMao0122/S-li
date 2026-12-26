@@ -130,6 +130,55 @@ try {
     Remove-Item -Path $ActiveEnvFile -Force
     & $CliScript sync | Out-Null
     Assert-True (Test-Path $ActiveEnvFile) "sli sync generates core/active-theme.env without touching core/config.json"
+
+    # 10. sli img 測試 (使用暫存模擬檔，絕不修改真實 Windows Terminal settings.json)
+    $mockWtDir = Join-Path $env:TEMP ("sli_wt_img_" + [guid]::NewGuid().ToString("N"))
+    New-Item -ItemType Directory -Path $mockWtDir -Force | Out-Null
+    $mockWtPath = Join-Path $mockWtDir "settings.json"
+    $mockImgPath = Join-Path $mockWtDir "bg.png"
+    [System.IO.File]::WriteAllBytes($mockImgPath, @(137, 80, 78, 71))
+    $mockJsonc = "// WT Comment`n{`n  `"profiles`": { `"defaults`": { `"fontFace`": `"JetBrainsMono Nerd Font`" } }`n}`n"
+    [System.IO.File]::WriteAllText($mockWtPath, $mockJsonc, [System.Text.UTF8Encoding]::new($false))
+
+    $origWtEnv = $env:SLI_WT_SETTINGS
+    $env:SLI_WT_SETTINGS = $mockWtPath
+    try {
+        & $CliScript img $mockImgPath | Out-Null
+        $wt1 = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($wt1.profiles.defaults.backgroundImage -eq $mockImgPath) "sli img <path> sets backgroundImage in JSONC settings"
+        Assert-True ($wt1.profiles.defaults.backgroundImageOpacity -eq 0.2) "sli img <path> defaults to safe 20% opacity"
+        Assert-True ($wt1.profiles.defaults.backgroundImageStretchMode -eq "fill") "sli img <path> defaults to fill stretch mode"
+        Assert-True (Test-Path (Join-Path $mockWtDir "settings.sli.bak.json")) "sli img creates settings.sli.bak.json backup"
+
+        & $CliScript img $mockImgPath "35%" | Out-Null
+        $wt2 = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($wt2.profiles.defaults.backgroundImageOpacity -eq 0.35) "sli img <path> 35% sets opacity to 0.35"
+
+        & $CliScript img "15%" | Out-Null
+        & $CliScript img fit uniform | Out-Null
+        $wt3 = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($wt3.profiles.defaults.backgroundImageOpacity -eq 0.15) "sli img 15% updates opacity without re-specifying path"
+        Assert-True ($wt3.profiles.defaults.backgroundImageStretchMode -eq "uniform") "sli img fit uniform updates stretch mode"
+
+        & $CliScript img $mockImgPath "25%" "uniform" | Out-Null
+        $wtCombo = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($wtCombo.profiles.defaults.backgroundImageOpacity -eq 0.25 -and $wtCombo.profiles.defaults.backgroundImageStretchMode -eq "uniform") "sli img <path> 25% uniform sets both opacity and fit"
+
+        & $CliScript img $mockImgPath "uniformToFill" | Out-Null
+        $wtFitOnly = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($wtFitOnly.profiles.defaults.backgroundImageStretchMode -eq "uniformToFill") "sli img <path> uniformToFill sets fit without changing opacity"
+
+        & $CliScript img off | Out-Null
+        $wt4 = Get-Content $mockWtPath -Raw | ConvertFrom-Json
+        Assert-True ($null -eq $wt4.profiles.defaults.PSObject.Properties['backgroundImage']) "sli img off removes backgroundImage"
+
+        & $CliScript img reset | Out-Null
+        $wtRestored = Get-Content $mockWtPath -Raw
+        Assert-True ($wtRestored -match "// WT Comment") "sli img reset restores original backup"
+    } finally {
+        $env:SLI_WT_SETTINGS = $origWtEnv
+        Remove-Item -Path $mockWtDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
 } finally {
     if ($null -ne $backupLocal) {
         [System.IO.File]::WriteAllText($LocalConfigFile, $backupLocal, [System.Text.UTF8Encoding]::new($false))

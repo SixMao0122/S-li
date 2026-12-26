@@ -381,7 +381,7 @@ if (Get-Command Register-ArgumentCompleter -ErrorAction SilentlyContinue) {
 
         $candidates = @()
         if ($pos -le 1) {
-            $candidates = @('theme', 'style', 'icon', 'user', 'privacy', 'toggle', 'sync', 'font', 'preview', 'doctor', 'reset', 'install', 'uninstall', 'help')
+            $candidates = @('theme', 'style', 'icon', 'user', 'privacy', 'toggle', 'img', 'sync', 'font', 'preview', 'doctor', 'reset', 'install', 'uninstall', 'help')
         } elseif ($pos -eq 2) {
             $sub = $tokens[1].ToLower()
             switch ($sub) {
@@ -395,10 +395,19 @@ if (Get-Command Register-ArgumentCompleter -ErrorAction SilentlyContinue) {
                 'icon'    { $candidates = @('py', 'git', 'heart', 'love', 'fire', 'star', 'sparkle', 'rocket', 'coffee', 'cat', 'sakura', 'skull', 'bolt', 'music') }
                 'privacy' { $candidates = @('on', 'off') }
                 'toggle'  { $candidates = @('git', 'venv', 'time', 'exit', 'duration') }
+                'img'     { $candidates = @('status', 'off', 'clear', 'reset', 'fit', '15%', '20%', '30%') }
                 'font'    { $candidates = @('install') }
             }
-        } elseif ($pos -eq 3 -and $tokens[1].ToLower() -eq 'toggle') {
-            $candidates = @('on', 'off')
+        } elseif ($pos -eq 3) {
+            $sub1 = $tokens[1].ToLower()
+            $sub2 = $tokens[2].ToLower()
+            if ($sub1 -eq 'toggle') {
+                $candidates = @('on', 'off')
+            } elseif ($sub1 -eq 'img' -and $sub2 -eq 'fit') {
+                $candidates = @('fill', 'uniform', 'uniformToFill', 'none')
+            }
+        } elseif ($pos -eq 4 -and $tokens[1].ToLower() -eq 'img') {
+            $candidates = @('fill', 'uniform', 'uniformToFill', 'none')
         }
 
         $candidates | Where-Object { $_ -like "$wordToComplete*" } | ForEach-Object {

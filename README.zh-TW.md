@@ -193,9 +193,10 @@ sli <指令> [選項]
 - `sli toggle <git|venv|time|exit|duration> [on|off]`：自由開關各個區段、指令失敗紅色警示或慢指令耗時顯示
 
 ### 5. 環境健檢、Tab 自動補全與乾淨反安裝
-- **PowerShell Tab 自動補全**：輸入 `sli theme `、`sli style `、`sli toggle ` 或 `sli icon ` 後按下 `Tab` 即可自動補全選項。
+- **PowerShell Tab 自動補全**：輸入 `sli theme `、`sli style `、`sli toggle `、`sli img ` 或 `sli icon ` 後按下 `Tab` 即可自動補全選項。
 - **四大終端主題同步**：透過 `sli` 修改設定時，會將本機覆寫儲存於 `core/config.local.json` 並自動匯出 `core/active-theme.env`，讓 PowerShell、CMD (Clink)、Git Bash 與 WSL 同步套用且不弄髒 Git。
-- `sli doctor`：一鍵檢查 PowerShell 版本、UTF-8 編碼、Nerd Font 字型與各 Shell 整合狀態。
+- `sli img <圖片路徑> [透明度%] [縮放選項]`：一鍵更換 Windows Terminal 背景圖片，可選填透明度（預設安全值 `20%`）與縮放模式（`fill` 延展填滿［預設］、`uniform` 等比例完整、`uniformToFill` 等比例鋪滿、`none` 原始尺寸）。亦支援 `sli img 15%`、`sli img fit <模式>`、`sli img off` 與 `sli img reset`。
+- `sli doctor`：一鍵檢查 PowerShell 版本、UTF-8 編碼、Nerd Font 字型、Windows Terminal 與各 Shell 整合狀態。
 - `sli sync`：手動立即輸出 `core/active-theme.env` 以同步跨終端主題設定。
 - `sli reset`：清除本機覆寫並還原為預設設定。
 - `sli uninstall`：乾淨移除 Profile、`.bashrc`、Clink 與 PATH 整合。
