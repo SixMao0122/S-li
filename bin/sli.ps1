@@ -21,9 +21,9 @@ param(
 )
 
 $SliRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$ConfigFile = Join-Path $SliRoot "core\config.json"
-$LocalConfigFile = Join-Path $SliRoot "core\config.local.json"
-$ActiveEnvFile = Join-Path $SliRoot "core\active-theme.env"
+$ConfigFile = Join-Path $SliRoot "core/config.json"
+$LocalConfigFile = Join-Path $SliRoot "core/config.local.json"
+$ActiveEnvFile = Join-Path $SliRoot "core/active-theme.env"
 $ThemesDir = Join-Path $SliRoot "themes"
 
 $script:UserEditableKeys = @(
@@ -32,7 +32,7 @@ $script:UserEditableKeys = @(
     'timeIcon', 'pythonIcon', 'gitIcon'
 )
 
-$imgModule = Join-Path $SliRoot "core\powershell\sli-img.ps1"
+$imgModule = Join-Path $SliRoot "core/powershell/sli-img.ps1"
 if (Test-Path $imgModule) { . $imgModule }
 
 function Convert-HexToRgbStr {
@@ -296,7 +296,7 @@ switch ($Command.ToLower()) {
 
     "font" {
         if ($SubCommand.ToLower() -eq "install") {
-            $fontScript = Join-Path $SliRoot "scripts\install-nerd-font.ps1"
+            $fontScript = Join-Path $SliRoot "scripts/install-nerd-font.ps1"
             if (Test-Path $fontScript) {
                 & $fontScript
             } else {
@@ -448,7 +448,7 @@ switch ($Command.ToLower()) {
 
     "preview" {
         Write-Host "`n=== S-li 提示符效果預覽 ===`n" -ForegroundColor Cyan
-        . (Join-Path $SliRoot "core\powershell\sli-prompt.ps1")
+        . (Join-Path $SliRoot "core/powershell/sli-prompt.ps1")
         $p = prompt
         Write-Host -NoNewline $p
         Write-Host "git status`n"
@@ -547,7 +547,7 @@ switch ($Command.ToLower()) {
         if (-not (Test-Path $profileDir)) {
             New-Item -ItemType Directory -Path $profileDir -Force | Out-Null
         }
-        $targetScript = Join-Path $SliRoot "core\powershell\sli-prompt.ps1"
+        $targetScript = Join-Path $SliRoot "core/powershell/sli-prompt.ps1"
         $importCmd = ". `"$targetScript`""
 
         if (Test-Path $profilePath) {

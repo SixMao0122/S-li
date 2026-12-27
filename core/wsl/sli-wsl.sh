@@ -2,12 +2,7 @@
 # S-li Prompt Engine for Linux WSL (Bash & Zsh)
 # Designed for Shell Line Interface
 
-if [ -n "$ZSH_VERSION" ]; then
-    # shellcheck disable=SC2296
-    _SLI_WSL_SCRIPT="${(%):-%N}"
-else
-    _SLI_WSL_SCRIPT="${BASH_SOURCE[0]}"
-fi
+_SLI_WSL_SCRIPT="${BASH_SOURCE[0]:-$0}"
 _SLI_ROOT="$(cd "$(dirname "$_SLI_WSL_SCRIPT")/../.." && pwd)"
 
 _sli_wsl_git_info() {
@@ -182,14 +177,18 @@ _sli_wsl_render_prompt() {
     fi
 
     if [ "$is_zsh" -eq 1 ]; then
+        # shellcheck disable=SC2034
         PROMPT="$p"
     else
+        # shellcheck disable=SC2034
         PS1="$p"
     fi
 }
 
 if [ -n "$ZSH_VERSION" ]; then
+    # shellcheck disable=SC2034
     precmd_functions+=(_sli_wsl_render_prompt)
 else
+    # shellcheck disable=SC2034
     PROMPT_COMMAND="_sli_wsl_render_prompt"
 fi

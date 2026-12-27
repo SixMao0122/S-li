@@ -9,8 +9,8 @@ try {
 } catch {}
 
 $script:SliRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$script:ConfigFile = Join-Path $script:SliRoot "core\config.json"
-$script:LocalConfigFile = Join-Path $script:SliRoot "core\config.local.json"
+$script:ConfigFile = Join-Path $script:SliRoot "core/config.json"
+$script:LocalConfigFile = Join-Path $script:SliRoot "core/config.local.json"
 $script:ThemesDir = Join-Path $script:SliRoot "themes"
 
 # 記憶體快取變數，大幅減少磁碟 I/O
@@ -242,8 +242,12 @@ function global:prompt {
         "user"
     } elseif ($config.customUserName) {
         $config.customUserName
-    } else {
+    } elseif ($env:USERNAME) {
         $env:USERNAME
+    } elseif ($env:USER) {
+        $env:USER
+    } else {
+        "user"
     }
     $segments.Add(@{
         Text = $userText
@@ -362,7 +366,7 @@ function global:prompt {
 
 # 原生註冊 sli 管理指令，免除依賴 PATH 環境變數或重啟終端
 function global:sli {
-    $cliScript = Join-Path $script:SliRoot "bin\sli.ps1"
+    $cliScript = Join-Path $script:SliRoot "bin/sli.ps1"
     if (Test-Path $cliScript) {
         & $cliScript @args
     } else {

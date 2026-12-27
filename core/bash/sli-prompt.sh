@@ -168,7 +168,9 @@ _sli_render_prompt() {
         p+="${reset} "
     fi
 
+    # shellcheck disable=SC2034
     PS1="$p"
 }
 
+# shellcheck disable=SC2034
 PROMPT_COMMAND="_sli_render_prompt"

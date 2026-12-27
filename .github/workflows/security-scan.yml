@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -26,14 +26,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Run ShellCheck for Bash Scripts
-        uses: ludeeus/action-shellcheck@master
-        with:
-          scandir: './core'
-          severity: 'warning'
-        continue-on-error: true
+        run: shellcheck -S warning core/bash/*.sh core/wsl/*.sh install.sh
 
       - name: Test PowerShell Profiles on Linux pwsh
         shell: pwsh
@@ -52,4 +48,4 @@ jobs:
 
       - name: Run S-li Automated Test Suite
         shell: pwsh
-        run: pwsh -NoProfile -ExecutionPolicy Bypass -File ./tests/sli.Tests.ps1
+        run: pwsh -NoProfile -File ./tests/sli.Tests.ps1

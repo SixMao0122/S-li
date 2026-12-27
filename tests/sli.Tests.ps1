@@ -4,12 +4,13 @@
 $ErrorActionPreference = "Stop"
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-$PromptScript = Join-Path $RepoRoot "core\powershell\sli-prompt.ps1"
-$CliScript = Join-Path $RepoRoot "bin\sli.ps1"
-$ConfigFile = Join-Path $RepoRoot "core\config.json"
-$LocalConfigFile = Join-Path $RepoRoot "core\config.local.json"
-$ActiveEnvFile = Join-Path $RepoRoot "core\active-theme.env"
+$PromptScript = Join-Path $RepoRoot "core/powershell/sli-prompt.ps1"
+$CliScript = Join-Path $RepoRoot "bin/sli.ps1"
+$ConfigFile = Join-Path $RepoRoot "core/config.json"
+$LocalConfigFile = Join-Path $RepoRoot "core/config.local.json"
+$ActiveEnvFile = Join-Path $RepoRoot "core/active-theme.env"
 $ThemesDir = Join-Path $RepoRoot "themes"
+$TempRoot = [System.IO.Path]::GetTempPath()
 
 $script:Passed = 0
 $script:Failed = 0
@@ -45,7 +46,7 @@ try {
     $baseCfg = [System.IO.File]::ReadAllText($ConfigFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     Assert-True ($null -ne $baseCfg -and $baseCfg.activeTheme -eq "sunset") "core/config.json is valid JSON with default activeTheme"
 
-    $schemaCfg = [System.IO.File]::ReadAllText((Join-Path $RepoRoot "core\config.schema.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $schemaCfg = [System.IO.File]::ReadAllText((Join-Path $RepoRoot "core/config.schema.json"), [System.Text.Encoding]::UTF8) | ConvertFrom-Json
     Assert-True ($null -ne $schemaCfg.properties.showExitStatus) "core/config.schema.json includes new properties"
 
     $themeFiles = Get-ChildItem -Path $ThemesDir -Filter *.json
@@ -80,7 +81,7 @@ try {
     Assert-True ($promptRepo -match [regex]::Escape($gitStatus.Branch)) "Prompt renders current git branch in repo"
 
     # 4. 非 Git 目錄不顯示 Git 區塊
-    Set-Location $env:TEMP
+    Set-Location $TempRoot
     $gitTemp = Get-FastGitStatus
     $promptTemp = prompt
     Assert-True ($null -eq $gitTemp) "Get-FastGitStatus returns null outside git repo"
@@ -132,7 +133,7 @@ try {
     Assert-True (Test-Path $ActiveEnvFile) "sli sync generates core/active-theme.env without touching core/config.json"
 
     # 10. sli img 測試 (使用暫存模擬檔，絕不修改真實 Windows Terminal settings.json)
-    $mockWtDir = Join-Path $env:TEMP ("sli_wt_img_" + [guid]::NewGuid().ToString("N"))
+    $mockWtDir = Join-Path $TempRoot ("sli_wt_img_" + [guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Path $mockWtDir -Force | Out-Null
     $mockWtPath = Join-Path $mockWtDir "settings.json"
     $mockImgPath = Join-Path $mockWtDir "bg.png"
