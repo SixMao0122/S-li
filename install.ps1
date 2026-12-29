@@ -16,6 +16,22 @@ Write-Host "=========================================" -ForegroundColor Magenta
 Write-Host "正在為您的環境配置現代化終端提示符..." -ForegroundColor Gray
 Write-Host ""
 
+# 0. 自動解除網路下載封鎖標記 (Unblock-File) 與檢查執行原則
+try {
+    Get-ChildItem -Path $SliRoot -Recurse -File -ErrorAction SilentlyContinue | Unblock-File -ErrorAction SilentlyContinue
+    Write-Host "✓ [Security] 已自動清除本專案腳本的網路下載封鎖標記 (Unblock-File)" -ForegroundColor Green
+
+    $curPolicy = Get-ExecutionPolicy
+    if ($curPolicy -in @('Restricted', 'AllSigned')) {
+        try {
+            Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force -ErrorAction Stop
+            Write-Host "✓ [Policy] 已將目前使用者的 PowerShell 執行原則設為 RemoteSigned" -ForegroundColor Green
+        } catch {
+            Write-Warning "偵測到執行原則為 $curPolicy，無法自動調整。若重開終端被阻擋，請手動執行: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned"
+        }
+    }
+} catch {}
+
 # 1. 註冊至 PowerShell Profile
 try {
     $psProfilePath = $PROFILE

@@ -232,7 +232,14 @@ When you activate a virtual environment (e.g. <code>.venv\Scripts\Activate.ps1</
 
 <details>
 <summary><b>Q3: How do I completely uninstall S-li?</b></summary>
-Simply open your <code>$PROFILE</code> (PowerShell) or <code>~/.bashrc</code> (Git Bash/WSL) and remove the line sourcing <code>sli-prompt</code>.
+Simply run <code>sli uninstall</code>, or open your <code>$PROFILE</code> (PowerShell) / <code>~/.bashrc</code> (Git Bash/WSL) and remove the line sourcing <code>sli-prompt</code>.
+</details>
+
+<details>
+<summary><b>Q4: PowerShell reports "cannot be loaded because running scripts is disabled" or "not digitally signed"?</b></summary>
+When downloading a ZIP from GitHub, Windows marks extracted <code>.ps1</code> files as blocked from the internet. Run the following two commands inside the <code>S-li</code> folder:<br/>
+<code>Get-ChildItem -Recurse | Unblock-File</code><br/>
+<code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force</code>
 </details>
 
 ---

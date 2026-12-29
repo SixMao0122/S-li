@@ -232,7 +232,14 @@ sli <指令> [選項]
 
 <details>
 <summary><b>Q3: 如何徹底解除安裝並還原？</b></summary>
-只需開啟您的 <code>$PROFILE</code>（PowerShell）或 <code>~/.bashrc</code>（Git Bash/WSL），將包含 <code>sli-prompt</code> 的那一列刪除並儲存即可，完全不留垃圾。
+只需執行 <code>sli uninstall</code>，或開啟您的 <code>$PROFILE</code>（PowerShell）／<code>~/.bashrc</code>（Git Bash/WSL）將包含 <code>sli-prompt</code> 的那一列刪除並儲存即可。
+</details>
+
+<details>
+<summary><b>Q4: PowerShell 跳出「無法載入檔案」或「未經數位簽署」怎麼辦？</b></summary>
+若您是透過瀏覽器下載 GitHub ZIP 解壓縮，Windows 會為腳本加上網路封鎖標記（<code>Zone.Identifier</code>）。請在 <code>S-li</code> 資料夾內執行以下兩行指令即可解決：<br/>
+<code>Get-ChildItem -Recurse | Unblock-File</code><br/>
+<code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force</code>
 </details>
 
 ---
